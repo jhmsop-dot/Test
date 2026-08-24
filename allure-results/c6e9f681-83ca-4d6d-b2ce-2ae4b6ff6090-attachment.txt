@@ -1,7 +1,0 @@
-2026-08-23 22:37:47,849 INFO sqlalchemy.engine.Engine BEGIN (implicit)
-2026-08-23 22:37:49,504 INFO sqlalchemy.engine.Engine SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
-FROM account 
-WHERE account.id = %(id_1)s 
- LIMIT %(param_1)s
-2026-08-23 22:37:49,504 INFO sqlalchemy.engine.Engine [cached since 11.6s ago] {'id_1': 826, 'param_1': 1}
-2026-08-23 22:37:49,930 INFO sqlalchemy.engine.Engine ROLLBACK
