@@ -1,7 +1,0 @@
-2026-08-23 22:37:52,822 INFO sqlalchemy.engine.Engine BEGIN (implicit)
-2026-08-23 22:37:53,253 INFO sqlalchemy.engine.Engine SELECT credit.id AS credit_id, credit.account_id AS credit_account_id, credit.amount AS credit_amount, credit.term_months AS credit_term_months, credit.balance AS credit_balance 
-FROM credit 
-WHERE credit.id = %(id_1)s 
- LIMIT %(param_1)s
-2026-08-23 22:37:53,253 INFO sqlalchemy.engine.Engine [generated in 0.00021s] {'id_1': 94, 'param_1': 1}
-2026-08-23 22:37:53,255 INFO sqlalchemy.engine.Engine ROLLBACK
