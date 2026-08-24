@@ -1,0 +1,10 @@
+2026-08-23 22:37:49,933 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-08-23 22:37:49,935 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
+FROM account) AS anon_1
+2026-08-23 22:37:49,935 INFO sqlalchemy.engine.Engine [generated in 0.00017s] {}
+2026-08-23 22:37:50,355 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
+FROM account) AS anon_1
+2026-08-23 22:37:50,355 INFO sqlalchemy.engine.Engine [cached since 0.4196s ago] {}
+2026-08-23 22:37:50,358 INFO sqlalchemy.engine.Engine ROLLBACK

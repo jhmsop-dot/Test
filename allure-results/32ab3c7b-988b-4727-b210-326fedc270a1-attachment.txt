@@ -1,0 +1,7 @@
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 SELECT "user".id AS user_id, "user".username AS user_username, "user".password AS user_password, "user".role AS user_role, "user".deleted_at AS user_deleted_at 
+FROM "user" 
+WHERE "user".username = %(username_1)s 
+ LIMIT %(param_1)s
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [cached since 3.02s ago] {'username_1': 'Maxx3', 'param_1': 1}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2715 ROLLBACK

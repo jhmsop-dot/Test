@@ -31,7 +31,7 @@ def account_deposit_request(
         create_user_request: CreateUserRequest,
 ):
     deposit_request = RandomModelGenerator.generate(AccountDepositRequest)
-    deposit_request.accountId = create_account_response.id
+    deposit_request.account_id = create_account_response.id
     return deposit_request
 
 
@@ -59,7 +59,7 @@ def insufficient_transfer_request(
         account_deposit_request: AccountDepositRequest
 ):
     deposit_request = AccountTransferRequest(
-        fromAccountId=account_deposit_request.accountId,
+        fromAccountId=account_deposit_request.account_id,
         toAccountId=api_manager.user_steps.create_account(create_user_request).id,
         amount=account_deposit_request.amount,
     )
@@ -95,3 +95,22 @@ def credit_repay_request(
     response = CreditRepayRequest(creditId=credit_request.credit_id, accountId=credit_request.account_id,
                                   amount=create_credit_request.amount)
     return response
+
+
+@pytest.fixture
+def account_max_request(
+        api_manager: ApiManager,
+        create_user_request: CreateUserRequest, ):
+    api_manager.user_steps.create_account(create_user_request)
+
+    return create_user_request
+
+
+@pytest.fixture
+def account_limit_request(
+        api_manager: ApiManager,
+        account_max_request: CreateUserRequest
+):
+    api_manager.user_steps.create_account(account_max_request)
+    api_manager.user_steps.create_account(account_max_request)
+    return account_max_request

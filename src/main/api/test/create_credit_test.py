@@ -38,11 +38,8 @@ class TestCreditRequest:
                             db_session: Session,
                             amount: float):
         create_credit_request.amount = amount
-        response = api_manager.user_steps.credit_invalid(create_user_credit_request, create_credit_request)
 
-        try:
-            CreditCrudDb.get_credit_by_id(db_session, response.credit_id)
-        except AttributeError:
-            ...
-        else:
-            raise ValueError
+        api_manager.user_steps.credit_invalid(create_user_credit_request, create_credit_request)
+
+        credit_from_db = CreditCrudDb.get_credit_by_id(db_session, create_credit_request.account_id)
+        assert credit_from_db is None

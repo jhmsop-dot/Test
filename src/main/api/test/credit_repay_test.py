@@ -9,4 +9,4 @@ class TestCreditRepay:
             create_user_credit_request: CreateUserCreditRequest,
             credit_repay_request: CreditRepayRequest):
         response = api_manager.user_steps.credit_repay(create_user_credit_request, credit_repay_request)
-        # assert response.amount_deposited == credit_repay_request.amount
+        assert response.amount_deposited == credit_repay_request.amount

@@ -14,6 +14,7 @@ from enum import Enum
 from src.main.api.models.account_transfer_request import AccountTransferRequest
 from src.main.api.models.account_transfer_response import AccountTransferResponse
 from src.main.api.models.login_user_response import LoginUserResponse
+from src.main.api.models.credit_repay_response import CreditRepayResponse
 
 
 @dataclass
@@ -71,5 +72,5 @@ class Endpoint(Enum):
     REPAY_CREDIT = EndpointConfiguration(
         request_model=CreditRepayRequest,
         url="/credit/repay",
-        response_model=CreditRepayRequest,
+        response_model=CreditRepayResponse,
     )

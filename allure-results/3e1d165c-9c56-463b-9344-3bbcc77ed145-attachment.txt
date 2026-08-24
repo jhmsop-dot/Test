@@ -1,0 +1,10 @@
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 SELECT count(*) AS count_1 
+FROM (SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
+FROM account) AS anon_1
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00017s] {}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 SELECT count(*) AS count_1 
+FROM (SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
+FROM account) AS anon_1
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [cached since 0.4196s ago] {}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2715 ROLLBACK

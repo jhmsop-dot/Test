@@ -1,0 +1,13 @@
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 select pg_catalog.version()
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [raw sql] {}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 select current_schema()
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [raw sql] {}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 show standard_conforming_strings
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [raw sql] {}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 SELECT account.id AS account_id, account.user_id AS account_user_id, account.number AS account_number, account.balance AS account_balance 
+FROM account 
+WHERE account.id = %(id_1)s 
+ LIMIT %(param_1)s
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00024s] {'id_1': 819, 'param_1': 1}
+[32mINFO    [0m sqlalchemy.engine.Engine:base.py:2715 ROLLBACK

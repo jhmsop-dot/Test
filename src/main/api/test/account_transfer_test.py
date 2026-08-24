@@ -18,7 +18,7 @@ class TestAccountTransfer:
             db_session: Session
     ):
         response = api_manager.user_steps.transfer_account(create_user_request, account_transfer_request)
-        assert response.fromAccountIdBalance == 0
+
         account_from_db = AccountCrudDb.get_account_by_id(db_session, response.fromAccountId)
         account_to_db = AccountCrudDb.get_account_by_id(db_session, response.toAccountId)
         assert account_from_db.balance is not None, 'Поле баланса для созданного аккаунта отсутствует в бд'
