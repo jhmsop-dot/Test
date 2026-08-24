@@ -19,10 +19,10 @@ class TestAccountTransfer:
     ):
         response = api_manager.user_steps.transfer_account(create_user_request, account_transfer_request)
 
-        account_from_db = AccountCrudDb.get_account_by_id(db_session, response.fromAccountId)
-        account_to_db = AccountCrudDb.get_account_by_id(db_session, response.toAccountId)
-        assert account_from_db.balance is not None, 'Поле баланса для созданного аккаунта отсутствует в бд'
-        assert account_to_db.balance is not None
+        account_from_db = AccountCrudDb.get_account_by_id(db_session, response.from_id)
+        account_to_db = AccountCrudDb.get_account_by_id(db_session, response.to_id)
+        assert account_from_db.balance == 0, 'Поле баланса для созданного аккаунта отсутствует в бд'
+        assert account_to_db.balance == account_transfer_request.amount
 
     @pytest.mark.parametrize(
         'amount',
@@ -33,8 +33,15 @@ class TestAccountTransfer:
             create_account_response: CreateAccountResponse,
             create_user_request: CreateUserRequest,
             amount: float,
+            db_session: Session,
+            account_transfer_request: AccountTransferRequest
     ):
-        transfer_request = AccountTransferRequest(fromAccountId=create_account_response.id,
-                                                  toAccountId=create_account_response.id,
+        transfer_request = AccountTransferRequest(fromAccountId=account_transfer_request.from_account_id,
+                                                  toAccountId=account_transfer_request.to_account_id,
                                                   amount=amount)
         api_manager.user_steps.transfer_invalid(create_user_request, transfer_request)
+
+        account_from_db = AccountCrudDb.get_account_by_id(db_session, account_transfer_request.from_account_id)
+        account_to_db = AccountCrudDb.get_account_by_id(db_session, account_transfer_request.to_account_id)
+        assert account_from_db.balance == account_transfer_request.amount
+        assert account_to_db.balance == 0
