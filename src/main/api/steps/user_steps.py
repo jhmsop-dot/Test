@@ -87,3 +87,12 @@ class UserSteps(BaseSteps):
             ResponseSpecs.request_ok()
         ).post(credit_repay_request)
         return response
+
+    def repay_invalid(self, create_user_credit_request: CreateUserCreditRequest,
+                      credit_repay_request: CreditRepayRequest):
+        CrudRequester(
+            RequestSpecs.auth_headers(username=create_user_credit_request.username,
+                                      password=create_user_credit_request.password),
+            Endpoint.REPAY_CREDIT,
+            ResponseSpecs.request_bad()
+        ).post(credit_repay_request)
