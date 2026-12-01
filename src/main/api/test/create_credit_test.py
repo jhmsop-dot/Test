@@ -26,8 +26,7 @@ class TestCreditRequest:
         credit_crud_db = CreditCrudDb.get_credit_by_id(db_session, response.credit_id)
         # assert credit_crud_db is not None
         assert credit_crud_db.id == response.credit_id, 'Кредит не создан'
-        assert credit_crud_db.balance is not None, 'Поле баланса для созданного кредита отсутствует в бд'
-        # assert credit_crud_db.credit_id == response.credit_id
+        assert credit_crud_db.balance == create_credit_request.amount, 'Поле баланса для созданного кредита отсутствует в бд'  # Почему то баланс в бд отрицательный#
 
     @pytest.mark.parametrize("amount", [0, 4999, 15001])
     def test_credit_invalid(self,
@@ -42,4 +41,4 @@ class TestCreditRequest:
         api_manager.user_steps.credit_invalid(create_user_credit_request, create_credit_request)
 
         credit_from_db = CreditCrudDb.get_credit_by_id(db_session, create_credit_request.account_id)
-        assert credit_from_db is None
+        assert credit_from_db is None, 'Кредит создался, ошибка'
